@@ -1,7 +1,8 @@
 # Sathish Balaji Kumar — portfolio
 
-**Lead. Build. Explore.** A portfolio for a product leader and former engineer: professional case
-studies, independent builds, a decision library, writing from Substack, and an about page.
+A portfolio for a product manager and former engineer: professional case studies (each with the
+decisions made on it), independent builds, writing from Substack, and an about page. Light and dark
+themes; design rules in `DESIGN.md` and `DESIGN_SYSTEM.md`, product facts in `PRODUCT.md`.
 
 Next.js (App Router) · TypeScript · Tailwind v4 · MDX · Radix primitives · Lucide · Vercel.
 No database, no auth, no paid APIs. Every interactive demo runs on local synthetic data.
