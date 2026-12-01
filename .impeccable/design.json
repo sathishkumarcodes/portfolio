@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T20:59:42.979051+00:00",
+  "title": "Design System: Sathish Kumar",
+  "extensions": {
+    "colorMeta": {
+      "series-orange": {
+        "role": "primary",
+        "displayName": "Series Orange",
+        "tonalRamp": [
+          "#441d08",
+          "#71300e",
+          "#9e4414",
+          "#c75519",
+          "#eb9060",
+          "#f2b899",
+          "#f9dfd2",
+          "#fdf2ed"
+        ]
+      },
+      "series-blue": {
+        "role": "secondary",
+        "displayName": "Professional Blue",
+        "tonalRamp": [
+          "#091323",
+          "#0e203a",
+          "#142c50",
+          "#1a3765",
+          "#61799d",
+          "#99a9c0",
+          "#d2d9e3",
+          "#edf0f4"
+        ]
+      },
+      "series-green": {
+        "role": "tertiary",
+        "displayName": "Decisions Green",
+        "tonalRamp": [
+          "#0e2013",
+          "#183620",
+          "#214b2c",
+          "#295e37",
+          "#6d9779",
+          "#a1bca9",
+          "#d5e1d9",
+          "#eef3f0"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Burnt Orange Ink",
+        "tonalRamp": [
+          "#321403",
+          "#542206",
+          "#762f08",
+          "#943b0a",
+          "#c27b54",
+          "#d8aa91",
+          "#eed9ce",
+          "#f8f0eb"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Orange Wash",
+        "tonalRamp": [
+          "#321403",
+          "#542206",
+          "#762f08",
+          "#943b0a",
+          "#c27b54",
+          "#d8aa91",
+          "#eed9ce",
+          "#f8f0eb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Board",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3d3d3d",
+          "#6b6b6b",
+          "#c9c5bd",
+          "#e4e1dc",
+          "#f5f3ef",
+          "#fbfaf8",
+          "#ffffff"
+        ]
+      },
+      "gap": {
+        "role": "neutral",
+        "displayName": "Gap Amber",
+        "tonalRamp": [
+          "#2a1b00",
+          "#4a3000",
+          "#7a4f00",
+          "#a27a33",
+          "#c4a466",
+          "#e0cc99",
+          "#f2e6c8",
+          "#fbf3e0"
+        ]
+      },
+      "gap-soft": {
+        "role": "neutral",
+        "displayName": "Gap Amber Soft",
+        "tonalRamp": [
+          "#2a1b00",
+          "#4a3000",
+          "#7a4f00",
+          "#a27a33",
+          "#c4a466",
+          "#e0cc99",
+          "#f2e6c8",
+          "#fbf3e0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The home page h1 at md and up; one word may take Series Orange."
+      },
+      "hero-sm": {
+        "displayName": "Hero (mobile)",
+        "purpose": "The home page h1 below md."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Series headers and closing section headings at md and up."
+      },
+      "headline-sm": {
+        "displayName": "Headline (mobile)",
+        "purpose": "Series headers and closing section headings below md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Catalogue entry titles at md and up."
+      },
+      "title-sm": {
+        "displayName": "Title (mobile)",
+        "purpose": "Catalogue entry titles below md."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; long-form holds to the 42rem measure."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Series lines, No. n numbers, metadata, nav, buttons and links (semibold for numbers and actions, regular for metadata)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "12px uppercase tracked series line on the cover; 12px is the floor for labels, badges and chart text."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Geist Mono, code only."
+      }
+    },
+    "shadows": [],
+    "focus": {
+      "value": "outline: 2px solid var(--color-ink); outline-offset: 2px; box-shadow: 0 0 0 2px #ffffff; border-radius: 2px",
+      "purpose": "Global :focus-visible ring: ink outline with a white halo, legible on white, orange, blue and green."
+    },
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "150ms (browser default easing)",
+        "purpose": "Colour and underline changes on hover for buttons, links and chips."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(2px) on buttons, translateX(4px) on series bands and entries",
+        "purpose": "The only movement: arrows step forward on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms; smooth scroll only with no-preference",
+        "purpose": "Respect prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "containers": [
+      {
+        "name": "site",
+        "value": "80rem"
+      },
+      {
+        "name": "reading",
+        "value": "42rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-printed action; turns Series Orange with ink text on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Open the series <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--color-ink);color:#fff;padding:10px 20px;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-decoration:none;border-radius:0;transition:background-color 150ms,color 150ms}.ds-btn-primary svg{transition:transform 150ms}.ds-btn-primary:hover{background:var(--color-series-orange);color:var(--color-ink)}.ds-btn-primary:hover svg{transform:translateX(2px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "2px ink outline, square; fills Series Orange on hover. Also the form of the contact links.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">LinkedIn <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--color-ink);color:var(--color-ink);background:transparent;padding:8px 20px;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-decoration:none;border-radius:0;transition:background-color 150ms}.ds-btn-secondary:hover{background:var(--color-series-orange)}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Text Link Button",
+      "kind": "button",
+      "refersTo": "",
+      "description": "Semibold ink text over a 2px Series Orange underline; the underline turns ink on hover.",
+      "html": "<a class=\"ds-btn-text\" href=\"#\">More about me</a>",
+      "css": ".ds-btn-text{font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-series-orange);text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color 150ms}.ds-btn-text:hover{text-decoration-color:var(--color-ink)}.ds-btn-text:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Series Bands",
+      "kind": "custom",
+      "refersTo": "series-band-decisions",
+      "description": "The cover's three series bands; an empty series is a tint under a 6px full-strength rule, labelled Forthcoming, not a link.",
+      "html": "<nav class=\"ds-bands\"><a class=\"ds-band ds-band-green\" href=\"#\"><span class=\"ds-band-name\">Decisions</span><span class=\"ds-band-meta\">Series D · 3 titles</span></a><a class=\"ds-band ds-band-blue\" href=\"#\"><span class=\"ds-band-name\">Professional work</span><span class=\"ds-band-meta\">Series P · 2 titles</span></a><div class=\"ds-band ds-band-empty\"><span class=\"ds-band-name\">Independent builds</span><span class=\"ds-band-meta\">Series B · Forthcoming</span></div></nav>",
+      "css": ".ds-bands{display:grid;grid-template-columns:repeat(3,1fr);font-family:var(--font-sans)}.ds-band{display:flex;flex-direction:column;justify-content:center;padding:20px 32px;text-decoration:none;border-radius:0}.ds-band-name{font-size:2rem;font-weight:600;line-height:1.2}.ds-band-meta{margin-top:4px;font-size:0.9375rem}.ds-band-green{background:var(--color-series-green);color:#fff}.ds-band-blue{background:var(--color-series-blue);color:#fff}.ds-band-orange{background:var(--color-series-orange);color:var(--color-ink)}.ds-band-empty{background:color-mix(in srgb,var(--color-series-orange) 15%,transparent);border-top:6px solid var(--color-series-orange);color:var(--color-ink)}a.ds-band:hover .ds-band-name{text-decoration:underline;text-underline-offset:4px}a.ds-band:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Series Header",
+      "kind": "custom",
+      "refersTo": "series-band-professional",
+      "description": "Full-bleed series-colour band opening each part of the catalogue, count on the heading's baseline.",
+      "html": "<div class=\"ds-series-header\"><div class=\"ds-sh-row\"><h2>Professional work</h2><span>Series P · 2 titles</span></div><div class=\"ds-sh-row\"><p>Series introduction in one sentence.</p><a href=\"#\">All professional work</a></div></div>",
+      "css": ".ds-series-header{background:var(--color-series-blue);color:#fff;padding:40px;font-family:var(--font-sans)}.ds-sh-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}.ds-sh-row+.ds-sh-row{margin-top:12px;align-items:flex-end}.ds-series-header h2{margin:0;font-size:3rem;font-weight:600;line-height:1.05}.ds-series-header span{font-size:1.0625rem;font-weight:600}.ds-series-header p{margin:0;max-width:42rem;font-size:1.0625rem}.ds-series-header a{color:inherit;font-size:0.9375rem;font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:4px}.ds-series-header a:hover{text-decoration-color:currentColor}.ds-series-header a:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Project Entry with Mini Cover",
+      "kind": "card",
+      "refersTo": "",
+      "description": "A numbered catalogue title: 2:3 mini cover in series colours, No. n beneath, title, one-liner, codename.",
+      "html": "<div class=\"ds-entry\"><div><div class=\"ds-cover\"><div class=\"ds-cover-top\"></div><div class=\"ds-cover-panel\">Title</div><div class=\"ds-cover-bot\"></div></div><p class=\"ds-no\">No. 1</p></div><div><h3><a href=\"#\">Project headline</a></h3><p class=\"ds-one\">One-line summary of the project.</p><p class=\"ds-meta\">Codename · Stage</p></div></div>",
+      "css": ".ds-entry{display:grid;grid-template-columns:96px 1fr;gap:32px;border-top:1px solid var(--color-series-orange);padding:24px 0;font-family:var(--font-sans)}.ds-cover{display:flex;flex-direction:column;aspect-ratio:2/3;border:1px solid var(--color-series-orange)}.ds-cover-top{height:22%;background:var(--color-series-orange)}.ds-cover-bot{height:14%;background:var(--color-series-orange)}.ds-cover-panel{flex:1;display:flex;align-items:center;justify-content:center;background:#fff;font-size:0.875rem;font-weight:600;text-align:center;color:var(--color-ink)}.ds-no{margin:8px 0 0;text-align:center;font-size:0.9375rem;font-weight:600;color:var(--color-ink-3)}.ds-entry h3{margin:0;font-size:1.625rem;font-weight:600;line-height:1.375}.ds-entry h3 a{color:var(--color-ink);text-decoration:none}.ds-entry h3 a:hover{text-decoration:underline;text-underline-offset:4px}.ds-entry h3 a:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}.ds-one{margin:6px 0 0;color:var(--color-ink-2)}.ds-meta{margin:12px 0 0;font-size:0.9375rem;color:var(--color-ink-3)}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Sticky 64px Series Orange band with ink text; active link semibold with a 1px ink bar.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\">Sathish Kumar</a><nav><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Builds</a><a href=\"#\">About</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 40px;background:var(--color-series-orange);color:var(--color-ink);font-family:var(--font-sans)}.ds-wordmark{font-size:1.25rem;font-weight:600;letter-spacing:-0.025em;color:var(--color-ink);text-decoration:none}.ds-header nav{display:flex;gap:4px}.ds-header nav a{position:relative;padding:8px 12px;font-size:0.9375rem;color:var(--color-ink);text-decoration:none}.ds-header nav a:hover{text-decoration:underline;text-underline-offset:4px}.ds-header nav a[aria-current=page]{font-weight:600}.ds-header nav a[aria-current=page]::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--color-ink)}.ds-header a:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Square Radix toggle; on state is an ink fill with white text.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Product</button><button class=\"ds-chip\" aria-pressed=\"false\">Engineering</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{border:1px solid var(--color-line-strong);background:#fff;color:var(--color-ink-2);padding:6px 14px;font-family:var(--font-sans);font-size:0.875rem;border-radius:0;cursor:pointer;transition:border-color 150ms,color 150ms}.ds-chip:hover{border-color:var(--color-ink);color:var(--color-ink)}.ds-chip[aria-pressed=true]{background:var(--color-ink);border-color:var(--color-ink);color:#fff}.ds-chip:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Static square tag with a strong-rule border.",
+      "html": "<span class=\"ds-tag\">Evaluation</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;border:1px solid var(--color-line-strong);padding:2px 10px;font-family:var(--font-sans);font-size:0.8125rem;color:var(--color-ink-2);border-radius:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paperback Series",
+    "overview": "**Creative North Star: \"The Paperback Series\"**\n\nThe portfolio is set like a publisher's paperback list. Decisions, professional work and independent builds are three colour-coded series of titles, each with its own band colour, and every entry is a numbered title in that series (\"No. 3\"). The page is built from flat printed bands stacked edge to edge: an orange band, a white band, then the series bands. There is no card grid, no photo hero, no floating surface. Structure comes from colour blocks and rules, the way a book jacket gets it from ink on board.\n\nOne humanist sans (Cabin, in the Johnston and Gill tradition) carries everything, set large and plain. Hierarchy is made with size and weight, never with a second display face, uppercase kickers or monospace labels. The white band is the reading ground; colour is reserved for structure (bands, rules, mini covers) and for a few deliberate words.\n\nThe system is flat, square and printed. Nothing is lifted, nothing is rounded, nothing fades. When something is interactive it changes ink: a band's arrow moves, an underline darkens, an ink button turns orange.\n\nScope note: this system was built on the home page and the shared chrome (header, footer, tokens, type). Case studies, /work, /builds, /about, /writing and /resume inherit the tokens and font but were not redesigned in this build; their layouts still carry the earlier editorial world's structure.",
+    "keyCharacteristics": [
+      "Three series colours (orange, blue, green) on a white band, with ink as the only text colour on light ground.",
+      "Full-bleed colour bands as section openers; each series' colour also runs through its entry rules and mini covers.",
+      "One sans family at every size; numbering (\"No. 1\", \"Series D\") in place of labels.",
+      "Square corners, no shadows, no gradients.",
+      "Ink focus ring with a white halo, visible on every band colour."
+    ],
+    "rules": [
+      {
+        "name": "The Series Pairing Rule",
+        "body": "Orange carries ink text; blue and green carry white text. No other text colour ever sits on a series colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Orange Rule",
+        "body": "Orange text below display size on white uses Burnt Orange Ink (accent), never Series Orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Runs Through Rule",
+        "body": "A series colour is not only a header. It continues into that series' entry rules (1px top borders), mini covers and side rails, so a reader can tell which series they are in from any entry.",
+        "section": "colors"
+      },
+      {
+        "name": "The Forthcoming Rule",
+        "body": "A series with no published titles renders as a tint of its own colour (12% for blue and green, 15% for orange) under a 6px full-strength top rule, with ink text, labelled \"Forthcoming\", and is not a link.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Cabin sets everything visible. A second display face, a serif, or mono used as a decorative label breaks the series.",
+        "section": "typography"
+      },
+      {
+        "name": "The Number, Not Label Rule",
+        "body": "Order and membership are shown with series numbering (\"No. 3\", \"Series B\") in the same sans, not with uppercase kickers or mono tags above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Flat Rule",
+        "body": "If it would need a shadow to read as separate, give it a band or a rule instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pair text with series colours by the Series Pairing Rule: ink on orange, white on blue and green.",
+      "**Do** use Burnt Orange Ink (accent) for any orange text below display size on white.",
+      "**Do** run each series' colour through its entry rules, mini covers and rails, not only its header.",
+      "**Do** show an empty series as its own colour's tint under a 6px full-strength top rule, labelled \"Forthcoming\", not linked.",
+      "**Do** number titles (\"No. 1\", \"Series D\") in the same sans instead of adding labels.",
+      "**Do** keep every button, link-box, tag and chip square, and use a band or rule where depth is wanted.",
+      "**Do** rely on the global focus ring (2px ink outline, 2px offset, white halo) so focus reads on white, orange, blue and green alike.",
+      "**Do** keep labels, badges and chart text at 12px or larger, with one h1 per page and a skip link.",
+      "**Do** label every visual of confidential professional work as a reconstruction with synthetic data.",
+      "**Do** build interactive primitives (tabs, toggles, accordions, dialogs) on Radix."
+    ],
+    "donts": [
+      "**Don't** add shadows, gradients or rounded cards.",
+      "**Don't** put white text on orange or ink text on blue or green.",
+      "**Don't** set Series Orange as small text on white.",
+      "**Don't** introduce a second display face or use mono for anything but code.",
+      "**Don't** place a label, kicker or eyebrow above a section heading."
+    ]
+  }
+}

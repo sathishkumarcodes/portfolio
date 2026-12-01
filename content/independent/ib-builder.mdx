@@ -1,0 +1,147 @@
+---
+slug: ib-builder
+kind: independent
+title: Investigator Brochure Builder
+headline: Making clinical document generation more trustworthy.
+subtitle: Before any AI writes a word of a regulated document, the template, the revisions and the export have to be trustworthy on their own. So that's what I built first.
+oneLiner: A template-first drafting tool for investigator brochures. The foundation is built; AI drafting with traceable evidence is the next milestone.
+status: draft
+stage: working-prototype
+accent: "#6a4a7a"
+order: 20
+tier: flagship
+capabilities: [ai-products, independent-building, technical-pm]
+role: null
+scope: Product definition, architecture and full-stack implementation
+timeframe: null
+problem: Investigator brochures are long, regulated documents assembled from study reports. A general chatbot produces plausible text with no way to show where it came from.
+artifact: evidence
+related: [jobjury, aidlc]
+openQuestions:
+  - Confirm you have the right to publish this project. The repository is private, and its README refers to clients.
+  - Confirm it's an independent build, not professional or client work, and what your role was.
+  - Screenshots of the real app (Mapping, Draft and Review screens) using a synthetic template.
+---
+
+<Callout title="Where this project actually is">
+The current release is a **local foundation**: template upload, section mapping, versioned drafting and a traceable Word export. AI drafting, study-report extraction and evidence checks are deliberately **not built yet**. They're the next milestone. This page keeps those two things apart.
+</Callout>
+
+## The problem with starting from a blank page
+
+<Gap>Why drafting an investigator brochure from scratch is hard, from what you've seen or been told. Only first-hand or attributable sources.</Gap>
+
+## Understanding the document workflow
+
+<Gap>Who writes, reviews and approves an IB, and where the time goes.</Gap>
+
+What the product assumes about the workflow is visible in its design. A sponsor already has a Word template with an approved structure, and a draft is only useful if it lands back in that template with nothing else disturbed. So the template is the starting point, not a blank editor.
+
+<Flow steps={[
+  { name: "Project", detail: "One IB template per project." },
+  { name: "Upload", detail: "Template validated, stored unchanged, parsed in the background." },
+  { name: "Mapping", detail: "Confirm exactly which paragraphs each section's draft replaces." },
+  { name: "Draft", detail: "One section at a time. Every save is an immutable revision." },
+  { name: "Review", detail: "Each section is Empty or Draft. Nothing claims to be verified." },
+  { name: "Export", detail: "A new .docx from the original, marked DRAFT." },
+]} caption="The workflow in the current release, from the repository's README." />
+
+## Why a general chatbot isn't enough
+
+A chatbot answers in prose. A regulated document needs three things prose can't give you: the text has to land in a fixed structure, every statement has to point at a source, and nobody can be allowed to mistake a draft for something that's been scientifically checked.
+
+<Gap>What you saw go wrong when people used general assistants for this kind of document, if you have a first-hand example.</Gap>
+
+## Designing around structure and evidence
+
+The foundation is strict about structure. Mappings point at paragraph positions in the parsed template, never at heading text, so renaming a heading can't redirect a draft. Before the renderer changes anything it re-parses the original and checks a fingerprint of each block; if the template doesn't match what was mapped, it stops. Tables, text boxes, tracked changes, fields and images are detected and left exactly as they were.
+
+The evidence half is still a design. The interaction below shows the intended review experience with synthetic content: select a claim to see what supports it, where sources disagree, or that nothing does.
+
+<SplitEvidence />
+
+<p className="font-mono text-[0.75rem] uppercase tracking-wider text-ink-3">Concept with synthetic content. Evidence linking is not in the current release.</p>
+
+## Mapping information to sections
+
+The Mapping screen shows each detected heading, the original content beneath it, and a conservative proposal for which paragraphs a draft should replace. The author confirms the regions. Overlapping regions are rejected, and confirming a mapping freezes it: there is no silent re-mapping later.
+
+## From source documents to structured knowledge
+
+<Planned>
+<p>Study-report ingestion and evidence extraction: upload source study reports and extract candidate evidence linked to IB sections, with traceability back to the exact source location. This is the next milestone in the repository's scope document.</p>
+</Planned>
+
+## Chunking and retrieval decisions
+
+<Planned label="Not decided yet">
+<p>Vector search is explicitly out of scope for the current release. Chunking and retrieval choices belong to the extraction milestone.</p>
+</Planned>
+
+<Gap>If you've prototyped retrieval outside the repo, what you tried and what you learned. Otherwise keep this section as it is.</Gap>
+
+## Extracting facts rather than plausible text
+
+<Planned>
+<p>The design principle for the extraction milestone: pull candidate facts out of study reports with their source locations first, and only then write prose from those facts.</p>
+</Planned>
+
+<Gap>Confirm this is the intended approach, in your words.</Gap>
+
+## Generation with traceable evidence
+
+<Planned>
+<p>AI generation, citations and evidence verification are listed as out of scope for this release. Drafting today is plain text written by a person.</p>
+</Planned>
+
+## Human review
+
+Review exists today, and it's deliberately modest. A section is either **Empty** or **Draft**. There is no "approved" state, no sign-off and no claim of scientific verification anywhere in the product, and every export is stamped DRAFT. When review states are added, they'll mean something because nothing before them overclaimed.
+
+## Missing and conflicting information
+
+The foundation already treats conflicts as something to surface, not resolve quietly. If two people edit the same section, the second save is rejected with a conflict and the author's local text is kept, never overwritten. Missing and conflicting *evidence* is part of the extraction milestone.
+
+## Technical architecture
+
+<Figure caption="The current release, from the repository's architecture decisions.">
+<dl className="grid gap-x-8 gap-y-5 text-[0.9375rem] sm:grid-cols-2">
+  <div><dt className="eyebrow">Frontend</dt><dd className="mt-1 text-ink-2">React, TypeScript and Vite. API types generated from the backend's OpenAPI schema, never written by hand.</dd></div>
+  <div><dt className="eyebrow">Backend</dt><dd className="mt-1 text-ink-2">FastAPI and SQLAlchemy 2 with synchronous handlers, so document work never blocks the event loop.</dd></div>
+  <div><dt className="eyebrow">Database</dt><dd className="mt-1 text-ink-2">Postgres. Schema changes only through Alembic migrations, which every test run exercises.</dd></div>
+  <div><dt className="eyebrow">Jobs</dt><dd className="mt-1 text-ink-2">A database-backed queue with leases, bounded retries and recovery of abandoned jobs.</dd></div>
+</dl>
+</Figure>
+
+Three decisions say the most about how it's meant to be trusted:
+
+- **Immutability is enforced by the database, not by convention.** Triggers reject edits to an uploaded document's identity and any update or deletion of a saved revision. Originals are written once, read-only.
+- **Exports are snapshots.** Creating an export records the exact revision of every section in the same transaction, so later edits can never change what an export contains.
+- **The renderer is a pure function** of the original file, the stored blocks and the captured revisions. Retries and repeated exports can't accumulate content.
+
+## Evaluating extraction and generation
+
+<Planned label="Not applicable yet">
+<p>There is no extraction or generation to evaluate in this release. What is tested today: parsing, mapping, revisions, jobs and exports, plus a browser smoke test that runs against its own isolated database. Exports are checked structurally; Word rendering is not pixel-verified.</p>
+</Planned>
+
+## Failure modes
+
+<Gap>Failures you hit while building the foundation (a template that broke parsing, a rendering bug), and what each one changed.</Gap>
+
+## Current prototype limitations
+
+- Runs on one machine only. There is **no authentication, authorization or tenant isolation**, so it must not be exposed to a network or used with confidential documents.
+- Templates need Word heading styles. Encrypted files, `.doc`, `.docm` and `.dotx` are rejected with an explanation.
+- Drafting is plain text, one section at a time, with no collaboration.
+- No AI drafting, extraction or evidence checks yet.
+
+## Regulated-environment readiness
+
+<Planned label="Proposed, not built">
+<p>The repository names client hosting as a separate milestone that must come before any client use: authentication, organization-level authorization, private object storage with scoped access, tenant-isolation tests, audit logging, backups and monitoring. It is not a validated (GxP) system.</p>
+</Planned>
+
+## Lessons learned
+
+<Gap>What building the non-AI foundation first taught you, and whether you'd sequence it the same way again.</Gap>

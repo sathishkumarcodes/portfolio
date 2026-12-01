@@ -1,26 +1,258 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark mode follows the device unless the visitor picks one; the choice is stored as html[data-theme]. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens for "The Paperback Series". DESIGN.md is the visual source of truth;
+ * DESIGN_SYSTEM.md keeps the non-visual rules. Case studies still set --project-accent.
+ */
+@theme {
+  /* Flat printed bands; one humanist sans. */
+  --color-paper: #ffffff; /* the white band: page ground */
+  --color-surface: #f5f3ef; /* cover-art panels */
+  --color-ink: #1a1a1a;
+  --color-ink-2: #3d3d3d;
+  --color-ink-3: #6b6b6b; /* 5.3:1 on white */
+  --color-accent: #a8430b; /* orange ink: small orange text and hovers on white (6:1) */
+  --color-accent-soft: #fbe3d4;
+  --color-line: #e4e1dc;
+  --color-line-strong: #c9c5bd;
+  --color-gap: #7a4f00; /* placeholder markers (never in production) */
+  --color-gap-soft: #fbf3e0;
+
+  /* Series colours. Text on orange is ink; text on blue and green is white. */
+  --color-series-orange: #e2611c; /* the series band; Independent builds */
+  --color-on-orange: #1a1a1a; /* text on an orange band, in both themes (4.9:1) */
+  --color-series-green-text: #2f6b3f; /* green used as text ("Chosen"); lightened in dark */
+  --color-series-blue: #1d3f73; /* Professional work */
+  --color-series-green: #2f6b3f; /* Decisions */
+
+  --font-display: var(--font-cabin), "Gill Sans", "Gill Sans MT", Seravek, ui-sans-serif, sans-serif;
+  --font-sans: var(--font-cabin), "Gill Sans", "Gill Sans MT", Seravek, ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; /* code only */
+
+  --text-hero: 4.5rem; /* 72px desktop */
+  --text-hero--line-height: 1.04;
+  --text-hero-sm: 2.75rem; /* 44px mobile */
+  --text-hero-sm--line-height: 1.06;
+  --text-display: 3rem;
+  --text-display--line-height: 1.06;
+  --text-title: 2.25rem;
+  --text-title--line-height: 1.12;
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.6;
+  --text-label: 0.75rem; /* 12px: the floor for labels, badges and chart text */
+  --text-label--line-height: 1.4;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
+
+  --container-site: 80rem; /* 1280px */
+  --container-reading: 36rem; /* 576px: about 70 characters of Cabin at 17px */
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/*
+ * A project's accent used as TEXT (labels, figures). Each case study sets --project-accent; the accents are mid-dark,
+ * so in dark mode the text version is lifted toward white to stay readable on dark grounds.
+ */
+* {
+  --project-accent-text: var(--project-accent, var(--color-accent));
+}
+:root[data-theme="dark"] * {
+  --project-accent-text: color-mix(in oklab, var(--project-accent, var(--color-accent)) 45%, white);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Dark theme: an evening reading of the same series. Bands keep their colours; grounds and text invert. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #141312;
+  --color-surface: #1e1c1a;
+  --color-ink: #f1ede6; /* 15.9:1 */
+  --color-ink-2: #c8c2b8; /* 10.5:1 */
+  --color-ink-3: #9b958c; /* 6.3:1 */
+  --color-accent: #f2884a; /* 7.4:1 */
+  --color-accent-soft: #4a2a17;
+  --color-line: #2c2926;
+  --color-line-strong: #47423c;
+  --color-gap: #f0c060;
+  --color-gap-soft: #3a2c0f;
+  --color-series-green-text: #7cc492; /* 9:1 */
+}
+
+/* In dark mode, series colours used as thin rules are lifted so they still separate from the dark ground (bands keep full colour). */
+:root[data-theme="dark"] .border-series-blue,
+:root[data-theme="dark"] .border-t-series-blue {
+  border-color: color-mix(in oklab, var(--color-series-blue) 55%, white);
+}
+:root[data-theme="dark"] .border-series-green,
+:root[data-theme="dark"] .border-t-series-green {
+  border-color: color-mix(in oklab, var(--color-series-green) 70%, white);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    background: var(--color-paper);
+  }
+  /* Tailwind v4 resets button cursors to default; interactive controls should still look clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+  /* Balanced wrapping avoids one-word last lines on large serif headings. Progressive: ignored where unsupported. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Avoids a single word stranded on a paragraph's last line. */
+  p,
+  figcaption {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-paper);
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .site-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--container-site);
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .site-container {
+      padding-inline: 2.5rem;
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink-3);
+  }
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 150ms;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Long-form reading: MDX body content */
+  .prose-editorial {
+    color: var(--color-ink);
+  }
+  /* Article styles skip anything inside .not-prose, so designed components (timelines, demos) keep their own layout. */
+  .prose-editorial :where(p, ul, ol):not(:where(.not-prose, .not-prose *)) {
+    max-width: var(--container-reading);
+    margin-block: 1.05em;
+  }
+  .prose-editorial :where(ul):not(:where(.not-prose, .not-prose *)) {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  .prose-editorial :where(ol):not(:where(.not-prose, .not-prose *)) {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  .prose-editorial :where(li + li):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 0.4em;
+  }
+  .prose-editorial li::marker {
+    color: var(--color-ink-3);
+  }
+  .prose-editorial a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.2em;
+  }
+  .prose-editorial a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose-editorial strong {
+    font-weight: 600;
+  }
+  .prose-editorial code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: 0.05em 0.3em;
+  }
+  .prose-editorial blockquote {
+    max-width: var(--container-reading);
+    border-left: 2px solid var(--project-accent, var(--color-accent));
+    padding-left: 1.1em;
+    color: var(--color-ink-2);
+    margin-block: 1.4em;
+  }
+  /* Margin notes float right on wide screens; anything wide clears them so nothing overlaps. */
+  .prose-editorial figure,
+  .prose-editorial table,
+  .prose-editorial [role="tablist"],
+  .prose-editorial .clear-both {
+    clear: both;
+  }
+  .prose-editorial h3 {
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes band-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band-rise > * {
+    animation: band-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .band-rise > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .band-rise > :nth-child(3) {
+    animation-delay: 140ms;
+  }
 }

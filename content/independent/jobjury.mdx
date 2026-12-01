@@ -1,0 +1,198 @@
+---
+slug: jobjury
+kind: independent
+title: JobJury
+headline: Beyond the resume match score.
+subtitle: An open-source tool that reviews a resume against one specific job the way a hiring team would, and refuses to give credit it can't point to.
+oneLiner: A job-specific hiring scorecard with quoted evidence, two reader perspectives, and tailoring that never invents experience.
+status: review
+stage: working-prototype
+accent: "#2e5a87"
+order: 10
+tier: flagship
+capabilities: [ai-products, independent-building, technical-pm]
+role: Sole designer and builder
+scope: Product, evaluation design, full-stack implementation
+timeframe: null
+problem: Resume match scores count keywords. They don't tell you whether to apply, or what a hiring manager will actually think.
+repo: https://github.com/sathishkumarcodes/awesome-llm-apps/tree/main/JobJury
+artifact: scorecard
+related: [aidlc, ib-builder]
+openQuestions:
+  - Confirm the stage label (working prototype vs shipped).
+  - Approve the sections marked "Needs your approval", which describe your own runs.
+  - Add a timeframe.
+---
+
+## What JobJury does
+
+Give JobJury a resume and a job description. It builds a hiring scorecard for that job, scores the resume against each criterion while quoting the lines it relied on, shows how a recruiter and a hiring manager would each read it, and recommends **Apply**, **Apply — tailor first**, **Borderline**, **Probably skip** or **Needs clarification**. Where the resume is silent, it asks instead of assuming. If you want to tailor, it proposes rewrites, fact-checks every one against your original, and exports the result.
+
+<SixtySeconds items={[
+  { label: "The problem", text: "Match scores reward keyword overlap and say nothing about what a reader would conclude." },
+  { label: "The bet", text: "A job-specific review that shows its evidence is more useful than a single number." },
+  { label: "What I built", text: "A local-first app: FastAPI and SQLite, a React interface, local models through Ollama or Claude and OpenAI." },
+  { label: "What I learned", text: "The model is most useful when it's only allowed to judge, and code does everything else." },
+]} />
+
+It runs on a local model by default, so a resume never has to leave your machine.
+
+<Screenshot src="/images/jobjury/analysis.png" alt="JobJury analysis page: recommendation, recruiter and hiring-manager panels, and the scorecard" caption="An analysis of JobJury's fictional test candidate. Real product, fictional data." />
+
+## I stopped trusting resume match scores
+
+Resume checkers count keywords. They give you a percentage, but they don't tell you whether to apply, which gaps are real, or what a hiring manager will think when they read the page.
+
+<Gap>In your words: the moment this became a problem worth solving. Was it your own search, someone you were helping, or something else?</Gap>
+
+## The problem with keyword matching
+
+A keyword match treats "SQL" in a skills list the same as five years of building data pipelines in SQL. It can't tell that "Python, SQL, or Snowflake" is satisfied by any one of them, or that "engineers, designers, and data scientists" needs all three. It has no way to say *this isn't on the page* without implying *you don't have it*. And it reports one number for a decision two different people make for different reasons.
+
+## Understanding what job seekers need
+
+<Gap>What did you observe or hear from job seekers? Only real conversations, your own experience, or evidence you can point to.</Gap>
+
+## Existing approaches and their limitations
+
+<Gap>Which tools did you try or study, and where did each fall short? Describe your experience with them rather than making claims about the products.</Gap>
+
+## Defining the product hypothesis
+
+<Pending note="hypothesis wording">
+A structured, job-specific review that shows its reasoning will help people decide where to apply and how to present themselves better than a keyword score does, as long as every judgment is traceable to the resume and nothing is invented.
+</Pending>
+
+## Designing for two different readers
+
+A recruiter and a hiring manager read the same resume differently. The recruiter screens for visible matches and recency. The hiring manager reads for depth and ownership. JobJury evaluates the evidence once, then reads it through both lenses with explicit rules: the recruiter view reads skills-list-only or six-year-old evidence one level lower, and the hiring-manager view stays within one level of what the evidence supports.
+
+<ReaderSimulator />
+
+## A scorecard that changes with the job
+
+The first version used fixed categories for every job. The current one builds a scorecard from the job description alone, before it ever reads a resume: the 8–12 criteria that matter for that role, each with a five-level rubric and a weight computed in code so the weights sum to exactly 100.
+
+Two details matter more than they look. The scorecard never sees the resume, so the criteria can't bend toward the candidate. And it's saved per job, because a model doesn't produce the same scorecard twice; comparing two resumes against two different scorecards wouldn't be a comparison at all.
+
+## Every judgment needs evidence
+
+A criterion only gets credit if the model cites a real line from the resume, and the line is shown verbatim. If the model claims a match without a citation, the credit is removed. Evidence shown to the user is always the resume's own text, never a model's paraphrase.
+
+## "Not shown" doesn't mean "not qualified"
+
+Most tools treat a missing keyword as a missing skill. JobJury separates the two. If the resume doesn't show something, it's marked *not demonstrated* and becomes a question. Only the candidate's own "no" turns it into a confirmed gap, and job logistics like travel or work authorization are asked about, never scored.
+
+<EvidenceExplorer />
+
+## Designing the first version
+
+The first version evaluated every job through the same fixed categories, one report for the recruiter and one for the hiring manager. It worked, but a fixed checklist doesn't fit every role. That led to the job-specific scorecard. The original reports still exist as a *detailed evaluation* behind the scorecard view.
+
+<Gap>What did you learn from the first version that you couldn't have learned without building it?</Gap>
+
+## What I deliberately didn't build
+
+<NonGoals items={[
+  { what: "A probability of getting an interview", why: "Scores describe what the resume shows against one scorecard. They make no claim about any employer's real process, so the app says so on every result." },
+  { what: "A hosted service that stores resumes", why: "It runs locally by default so a resume never has to leave the machine. Hosted models are an explicit choice, with a privacy notice." },
+  { what: "Criteria based on protected characteristics", why: "They're removed during scorecard generation, along with proxies for them. Unknown work authorization never counts as ineligibility." },
+  { what: "Accounts, job scraping or auto-apply", why: null },
+]} />
+
+## How the system works under the hood
+
+<Flow steps={[
+  { name: "Parse the resume", detail: "Every line gets a stable id so later steps can cite it." },
+  { name: "Parse the job", detail: "Requirements, responsibilities, level; logistics set aside." },
+  { name: "Build the scorecard", detail: "From the job alone. Repaired, weighted, saved." },
+  { name: "Check requirements", detail: "Hybrid search for lines, rule-based facts, one call each." },
+  { name: "Evaluate criteria", detail: "Rubric level with citations, then guardrails and perspectives." },
+  { name: "Score and recommend", detail: "Computed in code; questions where evidence is missing." },
+  { name: "Tailor", detail: "Targeted rewrites, fact-checked, reviewed by you." },
+]} caption="The pipeline. Models are used in steps 1–5 and 7; every number comes from code." />
+
+Relevant resume lines are found with hybrid search: 75% embedding similarity from a small local embedding model and 25% keyword overlap. Each requirement gets one focused model call rather than one giant prompt. Scores are simple and inspectable: each criterion earns its weight times its level out of five.
+
+## Where AI helps and where rules are better
+
+The design principle is *the model judges; code computes*. A model reads text and chooses labels: a rubric level, a classification, a cited line. Weights, scores, thresholds and the recommendation are computed by deterministic code, so results are explainable and reproducible.
+
+Some things are facts, not judgments: degree level, years in a field, named skills, certifications, and whether every item of an "X, Y and Z" list is present. Rules check those. When the rules and the model disagree, the rules set a floor or a cap.
+
+<DecisionMatrix
+  criteria={["Reading messy, varied resume language", "Degree level and listed fields", "Years in an area", "All-of lists (X, Y and Z)", "Arithmetic: weights and scores"]}
+  options={[
+    { name: "Model", ratings: ["strong", "weak", "weak", "weak", "weak"] },
+    { name: "Rules", ratings: ["weak", "strong", "strong", "strong", "strong"] },
+  ]}
+  caption="Where each approach is reliable in JobJury, based on the failures the guardrails were added to prevent."
+/>
+
+## Why tailoring must never invent experience
+
+The fastest way to make a resume match a job is to add what the job asks for. That's also the fastest way to put someone in an interview they can't survive. JobJury's rewrites may reword, reorder and emphasise. Every proposed change is fact-checked against the original resume: new numbers, skills, titles, employers or certifications are flagged as unsupported and can't be accepted until you edit them. Your original file is never changed.
+
+<Screenshot src="/images/jobjury/tailoring.png" alt="JobJury tailoring review: original and proposed text side by side with changed words highlighted, fact-check status, accept and reject" caption="Tailoring review on the fictional candidate. Each change shows its supporting resume lines and fact-check result." />
+
+## The false precision of AI scores
+
+A score of 72 looks more certain than it is. Small local models are generous and vary from run to run, so JobJury treats its numbers as a structured summary, not a measurement. Comparisons are only made on the same saved scorecard, and the before/after view scores an original and a tailored version in the same run, with the same model and answers, so the difference reflects the edits rather than a model change.
+
+<Pending note="uses your own run; no employer named">
+The first real before/after run, on my own resume with a 3B-parameter local model, scored the tailored version *lower* than the original. That's the point of measuring: either the rewrites weakened evidence the scorecard relied on, or the model's variation was larger than the edits' effect. I haven't yet established which.
+</Pending>
+
+## Designing an evaluation framework
+
+Before tuning prompts, I wrote down what a careful reviewer would conclude. Each case pairs a fictional resume with a fictional job and labels every requirement with the verdicts a careful reviewer would accept, because some requirements honestly have two defensible answers.
+
+<EvalLab />
+
+## Testing difficult examples
+
+The labels concentrate on the cases where models and keyword matching both fail: *or*-lists satisfied by any one item, *and*-lists that need every item, a master's degree that satisfies a bachelor's requirement, a skill that appears only in the skills list, and logistics like travel that should be asked about rather than scored.
+
+## When the model gets it wrong
+
+<Pending note="describes a bug found on your own resume">
+Running a real analysis, the model quoted a candidate's bachelor's degree as evidence, and then marked the degree requirement *not shown*. Its reasoning: the highest degree listed was a master's. It even asked why the candidate chose a master's instead of a bachelor's.
+
+The deterministic degree check should have caught it, but it stopped short in two ways. It confirmed the degree *level* and left the *field* to the model whenever a job listed acceptable fields. And the scorecard only overruled the model when a requirement was fully confirmed. The fix makes listed fields a rule (a degree at the right level in a field the job names is met) and treats degrees and certifications as yes-or-no facts that override a contradicting model judgment. A test now replays the model's exact wrong answer.
+</Pending>
+
+## What changed after implementation
+
+<Pending note="recent changes">
+Using the app on real applications surfaced needs the first design missed: re-running any earlier analysis when the code or model changes, re-running everything that matches a filter, and a before/after view that measures what tailoring actually did. Each came from a concrete moment of not being able to answer a question with the tool.
+</Pending>
+
+## Technical tradeoffs
+
+<DecisionMatrix
+  criteria={["Privacy", "Speed", "Cost", "Judgment quality"]}
+  options={[
+    { name: "Local model (e.g. qwen3:4b)", ratings: ["strong", "weak", "strong", "moderate"] },
+    { name: "Hosted (Claude, OpenAI)", ratings: ["weak", "strong", "moderate", "strong"] },
+  ]}
+  caption="Local versus hosted models, as documented in the README. Local calls run one at a time on a laptop; hosted calls run in parallel."
+/>
+
+## What works today
+
+- Resume parsing (PDF and DOCX) with citable line ids, and job parsing with logistics set aside.
+- Saved, versioned, job-specific scorecards with rubrics and computed weights.
+- Recruiter and hiring-manager perspectives, ATS readiness, recommendations and clarification questions.
+- Tailoring with fact-checking, side-by-side review and export to DOCX or PDF with a change report.
+- Re-running any analysis, and before/after scoring of a tailored version.
+- Local models through Ollama, or Claude and OpenAI with your own key.
+
+## What's next
+
+<Gap>What you plan to build or test next, and why. Only real plans.</Gap>
+
+## Explore the code
+
+JobJury is open source. The repository includes the evaluation cases above, the guardrail rules, and tests that replay the failures described here.
+
+<p><a href="https://github.com/sathishkumarcodes/awesome-llm-apps/tree/main/JobJury">Browse JobJury on GitHub</a></p>

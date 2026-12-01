@@ -1,0 +1,65 @@
+---
+slug: repoexplainer
+kind: independent
+title: RepoExplainer
+headline: Understanding a codebase without reading every file.
+subtitle: null
+oneLiner: Architecture and documentation generated from a repository, with confidence shown for every relationship.
+status: draft
+stage: null
+accent: "#4a5a24"
+order: 25
+tier: supporting
+capabilities: [ai-products, independent-building, technical-pm]
+role: null
+scope: null
+timeframe: null
+problem: null
+artifact: graph
+related: [jobjury]
+openQuestions:
+  - "Is RepoExplainer the project your resume calls Repo Insights AI? The resume-sourced statements here assume so."
+  - The repository is private. Confirm what can be published, and use a public or synthetic repository for the demo.
+---
+
+## Motivation
+
+<Gap>Why you built it.</Gap>
+
+## Why file summaries aren't enough
+
+<Gap>What summarising files one by one misses.</Gap>
+
+## System relationships
+
+Modules link to their files, and each relationship says how it was found. Synthetic repository.
+
+<RepoGraph />
+
+## Deterministic analysis versus LLM reasoning
+
+<FromResume>It ingests a large codebase into a vector database and runs three agents in sequence: a Planner, an Analyst and an Architect.</FromResume>
+
+<Gap>What static analysis handles, what the model handles, and how you combine them.</Gap>
+
+## Confidence and uncertainty
+
+<Gap>How confidence is computed and shown.</Gap>
+
+## Architecture and documentation generation
+
+<FromResume>The output is meant for developer onboarding: system architecture documents, entity-relationship diagrams, sequence diagrams and API maps.</FromResume>
+
+<Gap>What it generates and how.</Gap>
+
+## Validation
+
+<Gap>How you check the generated architecture is right.</Gap>
+
+## Limitations
+
+<Gap>Known limitations.</Gap>
+
+## Next steps
+
+<Gap>What's next.</Gap>

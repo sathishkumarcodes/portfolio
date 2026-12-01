@@ -1,0 +1,112 @@
+---
+slug: dcs
+kind: professional
+title: DCS
+headline: Rebuilding a product where scale changes everything.
+subtitle: null
+oneLiner: An AI-assisted claim selection engine, rebuilt to work at the scale of millions of claims.
+status: draft
+stage: in-production
+accent: "#6b5a3a"
+order: 3
+tier: supporting
+filters: [Data, Enterprise]
+capabilities: [technical-pm, product-leadership]
+role: Technical Product Manager
+scope: null
+timeframe: null
+problem: null
+outcome: null
+artifact: architecture
+confidential: true
+related: [gsat, audit-pricer]
+openQuestions:
+  - "Confirm DCS is the Dynamic Claim Selection engine on your resume. Resume-sourced facts on this page assume it is."
+  - Was the Spark-to-AWS pipeline migration (30% faster, zero failures) part of DCS? If so it belongs in the migration sections.
+  - Confirm you can describe DCS publicly and what "selection" may be called.
+  - Approved performance comparisons (with baselines) before any figures appear.
+---
+
+## The modernization story in 60 seconds
+
+<SixtySeconds items={[
+  { label: "The situation", text: null },
+  { label: "My role", text: <FromResume>Technical Product Manager for an AI-powered claim selection engine.</FromResume> },
+  { label: "The approach", text: null },
+  { label: "What changed", text: null },
+]} />
+
+<Ownership mine={[]} team={[]} />
+
+## A successful product can outgrow its architecture
+
+<Gap>What signals showed the product was outgrowing its architecture?</Gap>
+
+## Understanding the selection problem
+
+<Gap>The selection problem in plain language, without proprietary rules.</Gap>
+
+## Where the existing approach began to struggle
+
+<Gap>Where it broke down: volume, latency, correctness, operability?</Gap>
+
+## Separating business logic from infrastructure
+
+<Gap>How you separated what the product decides from how it runs.</Gap>
+
+## Migration, rewrite, or incremental evolution?
+
+The three architecture states below are abstract. Each needs its real tradeoffs before this is published.
+
+<Explorer
+  label="Architecture states"
+  footnote="Abstract concepts — not the actual system architecture"
+  items={[
+    { id: "legacy", label: "Legacy", kicker: "State 1", summary: null, fields: [{ label: "Strengths", value: null }, { label: "Limits", value: null }, { label: "Risks of staying", value: null }] },
+    { id: "transition", label: "Migration transition", kicker: "State 2", summary: null, fields: [{ label: "How both ran together", value: null }, { label: "Main risk", value: null }, { label: "Mitigation", value: null }] },
+    { id: "modern", label: "Modernized", kicker: "State 3", summary: null, fields: [{ label: "What changed", value: null }, { label: "Tradeoffs accepted", value: null }, { label: "What it enables", value: null }] },
+  ]}
+/>
+
+<DecisionMatrix
+  criteria={["Delivery risk", "Time to value", "Correctness risk", "Long-term maintainability", "Team capacity required"]}
+  options={[
+    { name: "Migrate as-is", ratings: [null, null, null, null, null] },
+    { name: "Rewrite", ratings: [null, null, null, null, null] },
+    { name: "Incremental evolution", ratings: [null, null, null, null, null] },
+  ]}
+/>
+
+## Designing for scale without sacrificing correctness
+
+<Gap>How you protected correctness while changing the system underneath.</Gap>
+
+## Making machine-assisted selection operationally useful
+
+<Gap>What made machine assistance usable by operations, not just accurate.</Gap>
+
+## Turning technical dependencies into a roadmap
+
+<Gap>How dependencies became sequencing. A simplified dependency view would help here.</Gap>
+
+## What we could not afford to change
+
+<NonGoals items={[{ what: "To confirm", why: null }]} />
+
+## How do you know the new system is equivalent?
+
+<Gap>The parity-testing approach: what was compared, on what data, and the acceptance threshold.</Gap>
+
+## Migration and operational continuity
+
+<Gap>How the cutover worked without disrupting operations.</Gap>
+
+## Measuring the modernization
+
+<OutcomeMetric label="Claim throughput" value="3×" source="resume" />
+<OutcomeMetric label="Revenue growth" value="50%" source="resume" context="Your resume pairs this with better prediction accuracy across millions of claims. A public version needs the accuracy measure explained, or left out." />
+<OutcomeMetric label="Pipeline execution speed" value="30% faster" source="resume" context="Only if the Spark-to-AWS migration was part of DCS." />
+
+## Lessons from building data products
+
+<Retrospective keep={[]} change={[]} />

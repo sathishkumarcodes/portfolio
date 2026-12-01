@@ -1,0 +1,142 @@
+---
+slug: aidlc
+kind: professional
+title: AIDLC
+headline: Rethinking how software gets built.
+subtitle: null
+oneLiner: A professional AI innovation proof of concept — specialist agents that take a business brief through PRD, stories, architecture, code and tests.
+status: draft
+stage: proof-of-concept
+accent: "#5b4b8a"
+order: 2
+tier: flagship
+filters: [AI, Enterprise]
+capabilities: [ai-products, product-leadership, technical-pm]
+role: Technical Product Manager
+scope: null
+timeframe: null
+problem: null
+outcome: null
+artifact: agents
+confidential: true
+related: [jobjury, ib-builder]
+openQuestions:
+  - "Your resume says you were designing AIDLC with Strands Agents, targeting zero-touch feature releases. Confirm how far it got: which agents ran end to end, and which were designed only."
+  - "Your interview notes describe starting with a time-boxed PRD-generation prototype alongside the data migration. If that's accurate, it's the opening of this story; confirm it."
+  - Confirm you can describe AIDLC publicly, and that "proof of concept" is accurate.
+  - For each agent, separate what was implemented from what was proposed.
+---
+
+<Callout title="Scope">
+AIDLC is a professional AI innovation proof of concept. It was not deployed to production, and this case study separates what was implemented from what was proposed.
+</Callout>
+
+## An AI innovation experiment in 60 seconds
+
+<SixtySeconds items={[
+  { label: "The question", text: <FromResume>Could specialist agents take on PRD generation, code development and QA, and how close could that get to zero-touch feature releases?</FromResume> },
+  { label: "My role", text: <FromResume>Technical Product Manager; I proposed and designed the AI-driven development lifecycle.</FromResume> },
+  { label: "What the prototype did", text: null },
+  { label: "What we learned", text: null },
+]} />
+
+<Ownership mine={[]} team={[]} />
+
+## The problem isn't writing more documents
+
+<Gap>What was slow or lossy in the existing software delivery process? Why is "generate documents faster" the wrong goal?</Gap>
+
+## Reimagining software development workflows
+
+<Gap>The workflow you designed, at a high level.</Gap>
+
+## Designing specialists, not a single chatbot
+
+Each agent has a narrow job and explicit boundaries. The explorer shows the roles; the details are filled in only where they're confirmed.
+
+<Explorer
+  label="AIDLC agents"
+  footnote="Implemented vs proposed must be confirmed for every field"
+  items={[
+    { id: "pm", label: "PM agent", kicker: "Agent 1", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+    { id: "po", label: "PO agent", kicker: "Agent 2", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+    { id: "architect", label: "Architect agent", kicker: "Agent 3", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+    { id: "developer", label: "Developer agent", kicker: "Agent 4", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+    { id: "qa", label: "QA agent", kicker: "Agent 5", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+    { id: "deployment", label: "Deployment agent", kicker: "Agent 6", summary: null, fields: [{ label: "Responsibilities", value: null }, { label: "Inputs", value: null }, { label: "Outputs", value: null }, { label: "Boundaries", value: null }, { label: "Depends on", value: null }, { label: "How it's evaluated", value: null }] },
+  ]}
+/>
+
+## Why the PM agent should never design a database
+
+<Gap>The boundary principle in your words, and the failure that taught it (if there was one).</Gap>
+
+## Context is the most important dependency
+
+<Gap>What context each agent received, how it was assembled, and what went wrong when it was missing.</Gap>
+
+## Designing handoffs between agents
+
+Every artifact should trace back to something upstream. The example below uses a fictional brief to show what traceable handoffs look like; it isn't AIDLC output.
+
+<ArtifactLineage />
+
+<Gap>How handoffs actually worked in AIDLC: structured formats, validation between steps.</Gap>
+
+## Section-level generation versus single-call generation
+
+<DecisionMatrix
+  criteria={["Output quality", "Latency", "Cost", "Ease of review", "Consistency across sections"]}
+  options={[
+    { name: "Single call", ratings: [null, null, null, null, null] },
+    { name: "Section by section", ratings: [null, null, null, null, null] },
+  ]}
+/>
+
+## Where deterministic workflows beat autonomous agents
+
+<Gap>Which steps were fixed workflows, which were agentic, and why.</Gap>
+
+## What happens when an agent gets something wrong?
+
+The failure types below are the categories you named. Each needs a real (anonymised) example and how it was detected and handled.
+
+<Explorer
+  label="Failure modes"
+  items={[
+    { id: "assumption", label: "Unsupported assumption", fields: [{ label: "Example", value: null }, { label: "How it was detected", value: null }, { label: "Safeguard (implemented or proposed?)", value: null }] },
+    { id: "contradiction", label: "Contradictory requirements", fields: [{ label: "Example", value: null }, { label: "How it was detected", value: null }, { label: "Safeguard (implemented or proposed?)", value: null }] },
+    { id: "role", label: "Role violation", fields: [{ label: "Example", value: null }, { label: "How it was detected", value: null }, { label: "Safeguard (implemented or proposed?)", value: null }] },
+    { id: "criteria", label: "Missed acceptance criteria", fields: [{ label: "Example", value: null }, { label: "How it was detected", value: null }, { label: "Safeguard (implemented or proposed?)", value: null }] },
+  ]}
+/>
+
+## The human is part of the architecture
+
+<Gap>Where people reviewed or approved work, and what they could change.</Gap>
+
+## Measuring AI-generated work
+
+<Gap>The evaluation rubric: dimensions, how they were scored, by whom.</Gap>
+
+## Behind the prototype
+
+<FromResume>The agents were built with Strands Agents, an open-source agent SDK.</FromResume>
+
+<Gap>The rest of the stack and architecture, at a level you're permitted to share: models, how agents were orchestrated, where artifacts were stored.</Gap>
+
+## Orchestration, latency, cost, and reliability
+
+<Gap>What a full run cost and how long it took; the main reliability problems.</Gap>
+
+## What worked and what didn't
+
+<Retrospective keep={[]} change={[]} />
+
+## What production readiness would require
+
+<Gap>The gap between the proof of concept and production: security, evaluation, governance, integration. Label each item as proposed.</Gap>
+
+## My perspective on software delivery
+
+<Gap>What this experiment changed about how you think software should be built.</Gap>

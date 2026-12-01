@@ -1,0 +1,46 @@
+---
+slug: mvp-boundaries
+title: The foundation before the AI
+question: In an AI document tool for a regulated field, should the first release include the AI?
+category: Prioritization
+project: ib-builder
+status: draft
+verified: false
+order: 60
+---
+
+### Context and constraints
+
+Investigator Brochure Builder is meant to help draft a regulated clinical document with AI, and show the evidence behind every statement. That only works if the document plumbing underneath is trustworthy: the template has to survive untouched, every edit has to be recoverable, and an export has to contain exactly what was reviewed.
+
+### Alternatives considered
+
+<Gap>What else you considered for the first release. For example: an AI drafting demo first, or AI and foundation together.</Gap>
+
+### Evidence I had
+
+<Gap>What made you sequence it this way: something you saw, were told, or reasoned from.</Gap>
+
+### How I evaluated it
+
+<Gap>The criteria that mattered for the first release.</Gap>
+
+### Tradeoffs
+
+Building the foundation first means the first release has none of the capability that makes the product interesting. It can't draft anything. In exchange, everything an AI layer will later depend on is already strict: immutable revisions enforced by database triggers, export snapshots, fingerprint checks before rendering, and nothing in the product that implies a draft is verified.
+
+### My recommendation
+
+<Gap>Confirm in your words.</Gap>
+
+### What we decided
+
+The first release is a local foundation. AI generation, study-report extraction, citations and evidence checks, and vector search are all listed as out of scope. Evidence extraction is the next milestone; client hosting with authentication and tenant isolation is a separate milestone after that.
+
+### What happened
+
+<Gap>What building it this way made easier or harder.</Gap>
+
+### Looking back
+
+<Gap>Would you sequence it the same way again?</Gap>

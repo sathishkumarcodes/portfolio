@@ -1,0 +1,50 @@
+---
+slug: brand-kit
+kind: independent
+title: Brand Kit Plugin
+headline: A whole brand system you can ask for in plain English.
+subtitle: null
+oneLiner: A company brand system packaged as a Claude plugin, with a claims check before anything leaves the building.
+status: draft
+stage: null
+accent: "#7a3b2e"
+order: 22
+tier: supporting
+capabilities: [independent-building, ai-products]
+role: Designer and builder
+scope: null
+timeframe: null
+problem: Small life-sciences companies make decks, letters and posts with no designer and no brand system, so every file looks different and risky claims slip in.
+repo: https://github.com/sathishkumarcodes/brand-kit-plugin
+artifact: workflow
+related: [ib-builder]
+openQuestions:
+  - Confirm whether this was paid client work or an independent build, and whether the client can be named on the portfolio.
+  - Confirm the stage (in use by the client? prototype?).
+---
+
+## The problem
+
+Small life-sciences companies produce a steady stream of material (investor decks, board reports, partner letters, conference posts, grant figures) without a designer or a brand system. Files drift apart, company descriptions and numbers change from one document to the next, and risky language reaches investor material.
+
+<Gap>Who this was for and how it started. The public README names the company; confirm whether the portfolio may name it, or keep it as "a preclinical biotech startup".</Gap>
+
+## What I built
+
+The work went in three stages, starting from a single PDF pitch deck:
+
+- **A template.** The deck rebuilt as editable PowerPoint, then turned into a corporate template with more than 20 slide layouts, plus Word templates for letterhead and documents.
+- **A brand kit.** Document formats, print-ready business cards, social graphics and an icon set of 41 icons adapted from the open-source Tabler set.
+- **A plugin.** Six Claude skills (brand rules, decks, documents, graphics, scientific figures and a claims check) with five Python tools behind them, so anyone can ask for an on-brand file in plain English.
+
+The public repository runs on a fictional brand with made-up data, so it can be shown and re-pointed at another brand by changing one settings file.
+
+## A check before anything goes out
+
+The claims-check skill reviews material before it is shared outside the company. It flags scientific and investor claims that could mislead investors, regulators or patients, unqualified data, and missing disclaimers on investor decks.
+
+<Gap>One example of a claim it caught, or the rule you were most careful to get right.</Gap>
+
+## What I'd do differently
+
+<Gap>In your own words.</Gap>

@@ -1,0 +1,52 @@
+---
+slug: ai-reliability
+title: Tailoring that never invents
+question: An AI that rewrites a resume to fit a job will happily add what the job asks for. How do you stop it?
+category: Reliability
+project: jobjury
+status: review
+verified: false
+alternatives: ["Instruct the model not to invent", "No AI rewriting", "Rewrite, then verify"]
+chosen: "Rewrite, then verify"
+order: 70
+---
+
+### Context and constraints
+
+The fastest way to make a resume fit a job is to add what the job asks for. That gets someone into an interview they can't survive. The model doing the rewriting can't be relied on to hold that line by itself, because adding the missing skill is exactly what "make this fit better" invites.
+
+### Alternatives considered
+
+- **Instruct the model not to invent,** and trust it.
+- **No AI rewriting:** list gaps and let the person edit.
+- **Rewrite, then verify:** let the model propose changes, check every one against the original resume, and block anything unsupported until a person edits it.
+
+### Evidence I had
+
+<Gap>Did you see invented content in early tailoring output? A real example would make this much stronger.</Gap>
+
+### How I evaluated it
+
+The failure that matters is asymmetric: a weaker rewrite costs a little; an invented credential can cost the candidate the job and their credibility. So the test was not "are rewrites better on average" but "can an unsupported claim reach the exported resume".
+
+### Tradeoffs
+
+Verification rejects some changes that were fine, and asks the user to do more reviewing. Rewrites stay conservative: they may reword, reorder and emphasise, but not add.
+
+### My recommendation
+
+Rewrite, then verify. Every proposed change is fact-checked against the original resume. New numbers, skills, titles, employers or certifications are flagged as unsupported and can't be accepted until they're edited. Each change shows the resume lines that support it, and the original file is never modified.
+
+### What we decided
+
+The same, as implemented in JobJury's tailoring review.
+
+### What happened
+
+<Pending note="uses your own run">
+<p>Measuring tailoring exposed a second problem. On the first real before-and-after run, using a 3B-parameter local model, the tailored resume scored lower than the original. Either the rewrites weakened evidence the scorecard relied on, or run-to-run variation was larger than the edits' effect. That isn't settled yet.</p>
+</Pending>
+
+### Looking back
+
+<Gap>What you'd change about the verification step.</Gap>

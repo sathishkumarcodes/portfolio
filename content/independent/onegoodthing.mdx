@@ -1,0 +1,65 @@
+---
+slug: onegoodthing
+kind: independent
+title: OneGoodThing
+headline: Can a small product create a positive daily habit?
+subtitle: null
+oneLiner: A daily micro-journal — one good thing, 240 characters — with an AI reflection on each entry.
+status: draft
+stage: null
+accent: "#94591d"
+order: 40
+tier: supporting
+capabilities: [independent-building, ai-products]
+role: Designer and builder
+scope: null
+timeframe: null
+problem: null
+repo: https://github.com/sathishkumarcodes/awesome-llm-apps/tree/main/joy-logger
+artifact: habit
+related: [moona]
+openQuestions:
+  - Confirm the stage and whether it's live.
+  - Mobile walkthrough screenshots (real app).
+  - Any engagement numbers must be real and approved.
+---
+
+## Origin
+
+<Gap>Where the idea came from.</Gap>
+
+## User motivation
+
+<Gap>Who it's for and why they'd come back.</Gap>
+
+## Smallest useful interaction
+
+One entry a day, 240 characters, an optional mood and photo. After you save it, an AI reflection responds with something warm and specific to what you wrote.
+
+## Designing for simplicity
+
+<Gap>The simplicity decisions: why one entry a day, why 240 characters.</Gap>
+
+## What I excluded
+
+<NonGoals items={[{ what: "To confirm", why: null }]} />
+
+## Implementation
+
+OneGoodThing is a React and TypeScript app built with Lovable, on Supabase for authentication (email magic links and Google), storage and row-level security. Reflections, monthly summaries, life insights and shareable quote cards are generated in Supabase edge functions with Gemini through Lovable's AI gateway. Reminder and re-engagement emails go through Resend and respect the user's time zone.
+
+## Engagement measurement
+
+<FromResume>It's live, with an early user base.</FromResume>
+
+<Gap>How you'd know whether it builds a habit. Only real data, or the measurement plan.</Gap>
+
+## Lessons
+
+<Gap>What building it taught you.</Gap>
+
+## Next steps
+
+<Gap>What's next, if anything.</Gap>
+
+<Screenshot src="/images/onegoodthing/walkthrough.png" alt="OneGoodThing mobile walkthrough: write an entry, receive a reflection, see the streak" />

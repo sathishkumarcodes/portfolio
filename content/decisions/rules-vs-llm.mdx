@@ -1,0 +1,56 @@
+---
+slug: rules-vs-llm
+title: The model judges; code computes
+question: In a tool that tells people whether to apply for a job, which judgments can you trust to a language model?
+category: AI
+project: jobjury
+status: review
+verified: false
+alternatives: ["Let the model decide everything", "Rules only", "Split the work"]
+chosen: "Split the work"
+order: 50
+---
+
+### Context and constraints
+
+JobJury scores a resume against a job-specific scorecard and recommends whether to apply. It runs on small local models by default so a resume never leaves the machine. Small models read messy language well, but they are generous, they vary from run to run, and they can get plain facts wrong.
+
+### Alternatives considered
+
+- **Let the model decide everything:** levels, scores and the recommendation in one pass.
+- **Rules only:** keyword and pattern matching, the way most match scores work.
+- **Split the work:** the model reads text and chooses labels; code checks facts and does all arithmetic.
+
+### Evidence I had
+
+Keyword matching was the problem JobJury set out to fix, so rules alone were never enough. On the other side, the model's failures were concrete, and degree requirements were the clearest case:
+
+<Pending note="describes a run on your own resume">
+<p>The model quoted a bachelor's degree as evidence and then marked the degree requirement *not shown*, because the highest degree listed was a master's.</p>
+</Pending>
+
+### How I evaluated it
+
+- **Explainable:** can a user see why a criterion got its level?
+- **Reproducible:** does the same input give the same number?
+- **Robust to language:** does it still work when a resume says the same thing in an unusual way?
+
+### Tradeoffs
+
+Every rule is code to maintain, and rules miss phrasing they weren't written for. The model handles phrasing but can't be trusted with arithmetic or plain facts.
+
+### My recommendation
+
+Split the work. The model chooses a rubric level and cites the lines it relied on. Code computes weights, scores, thresholds and the recommendation. Facts that can be checked mechanically (degree level and field, years in an area, named skills, certifications, all-of lists) are checked by rules, and when the rules and the model disagree, the rules set a floor or a cap.
+
+### What we decided
+
+The same. 42 of the 48 rules in JobJury's registry are deterministic.
+
+### What happened
+
+Results became explainable criterion by criterion, and every model failure that got fixed became a test that replays the model's exact wrong answer. The degree failure led to treating degrees and certifications as yes-or-no facts that override a contradicting model judgment.
+
+### Looking back
+
+<Gap>In your words: would you draw the line in the same place? Anything you'd move from the model to rules, or back?</Gap>

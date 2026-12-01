@@ -1,0 +1,37 @@
+---
+slug: scheduled-claude-tasks
+kind: independent
+title: Scheduled Claude Tasks
+headline: Treating an AI's standing instructions like code.
+subtitle: null
+oneLiner: A version-controlled record of scheduled Claude tasks, with their instructions, schedules and drafts under review.
+status: draft
+stage: null
+accent: "#2f6b6e"
+order: 50
+tier: supporting
+capabilities: [independent-building]
+role: Builder
+scope: null
+timeframe: null
+problem: null
+repo: https://github.com/sathishkumarcodes/Scheduled-claude-tasks
+artifact: workflow
+related: [claude-skills]
+openQuestions:
+  - Confirm the stage, and whether the weekly post task is still running.
+---
+
+## The idea
+
+A scheduled AI task is a standing instruction that runs on its own. This repository keeps each task's exact instructions and schedule in version control so they can be reviewed, compared, backed up and restored. It is a record, not a sync engine: changing a file here doesn't change the live task.
+
+## How it's kept honest
+
+- Each task has its instructions, its cron schedule and time zone, and a read-only snapshot of the settings managed outside the repo.
+- A pre-commit hook and CI run a secret scan and validate every task file on each push.
+- Generated drafts are committed through a script that scans them for secrets first.
+
+One task lives here today: a weekly product and tech post drafted every Monday night.
+
+<Gap>Why version-control a scheduled task at all? What went wrong, or what you wanted to be able to undo.</Gap>
